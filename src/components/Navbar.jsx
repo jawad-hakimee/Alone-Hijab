@@ -160,6 +160,95 @@ export default function Navbar() {
                     </>
                 )}
             </AnimatePresence>
+
+            {/* Mobile Menu Drawer */}
+            <AnimatePresence>
+                {isMobileMenuOpen && (
+                    <>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="fixed inset-0 bg-black/40 z-50 backdrop-blur-sm md:hidden"
+                        />
+                        <motion.div
+                            initial={{ x: '-100%' }}
+                            animate={{ x: 0 }}
+                            exit={{ x: '-100%' }}
+                            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                            className="fixed left-0 top-0 h-full w-[80%] max-w-sm bg-background z-50 shadow-2xl flex flex-col md:hidden"
+                        >
+                            <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-white">
+                                <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="font-serif text-xl font-bold tracking-wider text-primary">
+                                    ALONE HIJAB
+                                </Link>
+                                <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                                    <X className="h-5 w-5" />
+                                </button>
+                            </div>
+
+                            <div className="flex-1 overflow-y-auto py-8 px-6">
+                                <nav className="flex flex-col space-y-6">
+                                    <Link
+                                        href="/"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                    >
+                                        Home
+                                        <span className="h-1 w-1 bg-primary rounded-full" />
+                                    </Link>
+                                    <Link
+                                        href="/shop"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                    >
+                                        Hijabs
+                                        <span className="h-1 w-1 bg-primary rounded-full" />
+                                    </Link>
+                                    <Link
+                                        href="/jewelry"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                    >
+                                        Jewelry
+                                        <span className="h-1 w-1 bg-primary rounded-full" />
+                                    </Link>
+                                    <Link
+                                        href="/about"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                    >
+                                        About
+                                        <span className="h-1 w-1 bg-primary rounded-full" />
+                                    </Link>
+                                    <Link
+                                        href="/contact"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                    >
+                                        Contact
+                                        <span className="h-1 w-1 bg-primary rounded-full" />
+                                    </Link>
+                                </nav>
+
+                                <div className="mt-12 pt-12 border-t border-gray-100">
+                                    <div className="space-y-4">
+                                        <div className="flex items-center gap-3 text-gray-500 text-sm">
+                                            <MapPin className="h-4 w-4 text-primary" />
+                                            <span>Golbahar Business Center, Kabul</span>
+                                        </div>
+                                        <div className="flex items-center gap-3 text-gray-500 text-sm">
+                                            <Phone className="h-4 w-4 text-primary" />
+                                            <span>+93 77 012 7606</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </>
+                )}
+            </AnimatePresence>
         </>
     );
 }
