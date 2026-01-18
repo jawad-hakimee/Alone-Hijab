@@ -1,0 +1,165 @@
+"use client";
+
+import Link from 'next/link';
+import { ShoppingBag, Menu, X, Search, User, MapPin, Phone } from 'lucide-react';
+import { useState } from 'react';
+import { useCart } from '@/context/CartContext';
+import { useCurrency } from '@/context/CurrencyContext';
+import { motion, AnimatePresence } from 'framer-motion';
+import CurrencySwitcher from './CurrencySwitcher';
+
+export default function Navbar() {
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { cartCount, isOpen, setIsOpen, cart, removeFromCart, updateQuantity, cartTotal } = useCart();
+    const { formatPrice } = useCurrency();
+    return (
+        <>
+            <div className="bg-primary text-white text-xs py-2 text-center tracking-wider hidden md:block">
+                <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
+                    <span>Free Shipping on Orders Over {formatPrice(100)}</span>
+                    <div className="flex gap-6">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Golbahar+Business+Center,+Malik+Azghar+Square,+Kabul+1002" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-accent transition-colors">
+                            <MapPin className="h-3 w-3" />
+                            <span>Golbahar Business Center, Kabul</span>
+                        </a>
+                        <span className="flex items-center gap-2"><Phone className="h-3 w-3" /> +93 77 012 7606</span>
+                    </div>
+                </div>
+            </div>
+            <nav className={`fixed w-full bg-background/80 backdrop-blur-md z-50 border-b border-gray-100 transition-all duration-300 ${'top-0 md:top-8'}`}>
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="flex justify-between items-center h-20">
+
+                        {/* Mobile Menu Button */}
+                        <div className="flex items-center md:hidden">
+                            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+                                <Menu className="h-6 w-6 text-secondary" />
+                            </button>
+                        </div>
+
+                        {/* Logo */}
+                        <div className="flex-shrink-0 flex items-center justify-center flex-1 md:flex-none md:justify-start">
+                            <Link href="/" className="font-serif text-2xl font-bold tracking-wider text-primary">
+                                ALONE HIJAB
+                            </Link>
+                        </div>
+
+                        {/* Desktop Navigation */}
+                        <div className="hidden md:flex space-x-8 items-center justify-center flex-1">
+                            <Link href="/" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">Home</Link>
+                            <Link href="/shop" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">Hijabs</Link>
+                            <Link href="/jewelry" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">Jewelry</Link>
+                            <Link href="/about" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">About</Link>
+                            <Link href="/contact" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">Contact</Link>
+                        </div>
+
+                        {/* Icons */}
+                        <div className="flex items-center space-x-4">
+                            <CurrencySwitcher />
+                            <button className="hidden md:block hover:text-primary transition-colors">
+                                <Search className="h-5 w-5" />
+                            </button>
+                            <button onClick={() => setIsOpen(true)} className="relative hover:text-primary transition-colors">
+                                <ShoppingBag className="h-5 w-5" />
+                                {cartCount > 0 && (
+                                    <span className="absolute -top-2 -right-2 bg-primary text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">
+                                        {cartCount}
+                                    </span>
+                                )}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            {/* Cart Drawer */}
+            <AnimatePresence>
+                {isOpen && (
+                    <>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsOpen(false)}
+                            className="fixed inset-0 bg-black/40 z-50 backdrop-blur-sm"
+                        />
+                        <motion.div
+                            initial={{ x: '100%' }}
+                            animate={{ x: 0 }}
+                            exit={{ x: '100%' }}
+                            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                            className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col"
+                        >
+                            <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-white">
+                                <h2 className="font-serif text-xl">Shopping Cart</h2>
+                                <button onClick={() => setIsOpen(false)} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                                    <X className="h-5 w-5" />
+                                </button>
+                            </div>
+
+                            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                                {cart.length === 0 ? (
+                                    <div className="h-full flex flex-col items-center justify-center text-gray-400 space-y-4">
+                                        <ShoppingBag className="h-16 w-16 opacity-20" />
+                                        <p>Your cart is empty</p>
+                                        <button
+                                            onClick={() => setIsOpen(false)}
+                                            className="text-primary underline text-sm hover:text-accent transition-colors"
+                                        >
+                                            Continue Shopping
+                                        </button>
+                                    </div>
+                                ) : (
+                                    cart.map((item) => (
+                                        <div key={item.id} className="flex gap-4">
+                                            <div className="h-24 w-20 relative bg-gray-100 rounded-sm overflow-hidden flex-shrink-0">
+                                                <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+                                            </div>
+                                            <div className="flex-1 flex flex-col justify-between">
+                                                <div>
+                                                    <h3 className="font-medium text-secondary">{item.name}</h3>
+                                                    <p className="text-sm text-gray-500">{formatPrice(item.price)}</p>
+                                                </div>
+                                                <div className="flex items-center justify-between">
+                                                    <div className="flex items-center border border-gray-200 rounded-sm">
+                                                        <button
+                                                            onClick={() => updateQuantity(item.id, -1)}
+                                                            className="px-2 py-1 hover:bg-gray-50 text-gray-500"
+                                                        >-</button>
+                                                        <span className="px-2 text-sm text-secondary min-w-[1.5rem] text-center">{item.quantity}</span>
+                                                        <button
+                                                            onClick={() => updateQuantity(item.id, 1)}
+                                                            className="px-2 py-1 hover:bg-gray-50 text-gray-500"
+                                                        >+</button>
+                                                    </div>
+                                                    <button
+                                                        onClick={() => removeFromCart(item.id)}
+                                                        className="text-xs text-red-400 hover:text-red-500 underline"
+                                                    >
+                                                        Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+
+                            {cart.length > 0 && (
+                                <div className="p-6 border-t border-gray-100 bg-gray-50/50">
+                                    <div className="flex justify-between mb-4">
+                                        <span className="text-sm text-gray-600">Subtotal</span>
+                                        <span className="font-medium font-serif text-lg">{formatPrice(cartTotal)}</span>
+                                    </div>
+                                    <button className="w-full bg-secondary text-white py-4 text-sm uppercase tracking-widest hover:bg-black transition-colors duration-300">
+                                        Checkout
+                                    </button>
+                                </div>
+                            )}
+                        </motion.div>
+                    </>
+                )}
+            </AnimatePresence>
+        </>
+    );
+}
