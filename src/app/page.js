@@ -12,8 +12,8 @@ export default function Home() {
             <section className="relative h-[90vh] w-full overflow-hidden">
                 <div className="absolute inset-0 bg-gray-200">
                     <img
-                        src="https://png.pngtree.com/thumb_back/fh260/background/20251128/pngtree-young-muslim-woman-wearing-hijab-focused-on-computer-screen-in-classroom-image_20640010.webp"
-                        alt="Modish Hero"
+                        src="https://pinterestsaver.in/blog/wp-content/uploads/hijab-girl-dp-cartoon-new.jpg"
+                        alt="Alone Hijab Hero"
                         className="h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/10" />
