@@ -7,11 +7,19 @@ import { useCart } from '@/context/CartContext';
 import { useCurrency } from '@/context/CurrencyContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import CurrencySwitcher from './CurrencySwitcher';
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const { cartCount, isOpen, setIsOpen, cart, removeFromCart, updateQuantity, cartTotal } = useCart();
     const { formatPrice } = useCurrency();
+    const pathname = usePathname();
+
+    const navClass = (path) =>
+        `px-4 py-2 rounded-full text-sm uppercase tracking-wide transition-all duration-300 ${pathname === path
+            ? "bg-[#4A5D4A] text-white shadow-md"
+            : "text-gray-700 hover:bg-[#4A5D4A] hover:text-white"
+        }`;
     return (
         <>
             <div className="bg-primary text-white text-xs py-2 text-center tracking-wider hidden md:block">
@@ -44,13 +52,28 @@ export default function Navbar() {
                             </Link>
                         </div>
 
-                        {/* Desktop Navigation */}
-                        <div className="hidden md:flex space-x-8 items-center justify-center flex-1">
-                            <Link href="/" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">Home</Link>
-                            <Link href="/shop" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">Hijabs</Link>
-                            <Link href="/jewelry" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">Jewelry</Link>
-                            <Link href="/about" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">About</Link>
-                            <Link href="/contact" className="text-sm uppercase tracking-wide hover:text-primary transition-colors">Contact</Link>
+                        <div className="hidden md:flex items-center justify-center flex-1">
+                            <div className="flex items-center gap-2 bg-white shadow-lg rounded-full px-6 py-3 border border-gray-100">
+                                <Link href="/" className={navClass("/")}>
+                                    Home
+                                </Link>
+
+                                <Link href="/shop" className={navClass("/shop")}>
+                                    Hijabs
+                                </Link>
+
+                                <Link href="/jewelry" className={navClass("/jewelry")}>
+                                    Jewelry
+                                </Link>
+
+                                <Link href="/about" className={navClass("/about")}>
+                                    About
+                                </Link>
+
+                                <Link href="/contact" className={navClass("/contact")}>
+                                    Contact
+                                </Link>
+                            </div>
                         </div>
 
                         {/* Icons */}
