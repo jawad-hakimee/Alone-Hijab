@@ -14,7 +14,7 @@ export default function Home() {
                     <img
                         src="https://pinterestsaver.in/blog/wp-content/uploads/hijab-girl-dp-cartoon-new.jpg"
                         alt="Alone Hijab Hero"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover object-top md:object-[center_15%]"
                     />
                     <div className="absolute inset-0 bg-black/10" />
                 </div>

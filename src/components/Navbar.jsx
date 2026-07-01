@@ -20,6 +20,12 @@ export default function Navbar() {
             ? "bg-[#4A5D4A] text-white shadow-md"
             : "text-gray-700 hover:bg-[#4A5D4A] hover:text-white"
         }`;
+
+    const mobileNavClass = (path) =>
+        `text-lg font-medium tracking-wide transition-all duration-300 flex items-center justify-between px-4 py-3 rounded-xl ${pathname === path
+            ? "bg-[#4A5D4A] text-white shadow-md"
+            : "text-gray-800 hover:bg-[#f0f4f0] hover:text-[#4A5D4A]"
+        }`;
     return (
         <>
             <div className="bg-primary text-white text-xs py-2 text-center tracking-wider hidden md:block">
@@ -212,46 +218,41 @@ export default function Navbar() {
                             </div>
 
                             <div className="flex-1 overflow-y-auto py-8 px-6">
-                                <nav className="flex flex-col space-y-6">
+                                <nav className="flex flex-col space-y-3">
                                     <Link
                                         href="/"
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                        className={mobileNavClass("/")}
                                     >
                                         Home
-                                        <span className="h-1 w-1 bg-primary rounded-full" />
                                     </Link>
                                     <Link
                                         href="/shop"
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                        className={mobileNavClass("/shop")}
                                     >
                                         Hijabs
-                                        <span className="h-1 w-1 bg-primary rounded-full" />
                                     </Link>
                                     <Link
                                         href="/jewelry"
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                        className={mobileNavClass("/jewelry")}
                                     >
                                         Jewelry
-                                        <span className="h-1 w-1 bg-primary rounded-full" />
                                     </Link>
                                     <Link
                                         href="/about"
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                        className={mobileNavClass("/about")}
                                     >
                                         About
-                                        <span className="h-1 w-1 bg-primary rounded-full" />
                                     </Link>
                                     <Link
                                         href="/contact"
                                         onClick={() => setIsMobileMenuOpen(false)}
-                                        className="text-lg font-medium tracking-wide hover:text-primary transition-colors flex items-center justify-between"
+                                        className={mobileNavClass("/contact")}
                                     >
                                         Contact
-                                        <span className="h-1 w-1 bg-primary rounded-full" />
                                     </Link>
                                 </nav>
 
